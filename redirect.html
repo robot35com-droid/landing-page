@@ -1,0 +1,209 @@
+<!-- FRONTEND: Route = /go -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Redirecting…</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #080c12;
+      --green:  #25D366;
+      --text:   #dce4f0;
+      --muted:  rgba(220,228,240,0.5);
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient glow */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(37,211,102,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .center {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      animation: fadeIn 0.4s ease both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* WhatsApp icon ring */
+    .icon-ring {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(37,211,102,0.12);
+      border: 1.5px solid rgba(37,211,102,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: pulse-ring 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.25); }
+      50%      { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    }
+
+    .wa-icon {
+      width: 42px;
+      height: 42px;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 2.5px solid rgba(37,211,102,0.15);
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .msg {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: -16px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Error state */
+    .error-box {
+      background: rgba(247,95,95,0.1);
+      border: 1px solid rgba(247,95,95,0.25);
+      border-radius: 12px;
+      padding: 18px 24px;
+      color: #f75f5f;
+      font-size: 14px;
+      text-align: center;
+      max-width: 300px;
+      line-height: 1.6;
+      display: none;
+    }
+
+    .retry-btn {
+      margin-top: 10px;
+      padding: 9px 22px;
+      border-radius: 8px;
+      border: 1px solid rgba(247,95,95,0.3);
+      background: transparent;
+      color: #f75f5f;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: block;
+      width: 100%;
+    }
+    .retry-btn:hover { background: rgba(247,95,95,0.1); }
+  </style>
+</head>
+<body>
+<div class="center" id="center">
+
+  <!-- WhatsApp icon -->
+  <div class="icon-ring">
+    <svg class="wa-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#25D366" d="M16 2.7C8.7 2.7 2.7 8.7 2.7 16c0 2.3.6 4.6 1.8 6.6L2.3 29.3l6.9-2.2c1.9 1 4 1.6 6.2 1.6 7.3 0 13.3-6 13.3-13.3C28.7 8.7 23.3 2.7 16 2.7zm7.6 18.3c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.4.2-4.4-1-3.7-1.4-6.1-5.2-6.3-5.5-.2-.3-1.5-2-.9-3.6.3-.9 1.1-1.5 1.6-1.5h.5c.4 0 .7.1.9.7.3.8 1.1 2.8 1.2 3 .1.2.1.5 0 .7-.1.2-.2.4-.4.6-.2.2-.4.5-.5.6.1.2.5.8 1.3 1.5 1 .9 1.9 1.2 2.1 1.3.2.1.4.1.5-.1.1-.2.6-.7.8-1 .2-.2.4-.3.6-.1l2 .9c.2.1.4.2.5.3.1.3 0 1-.3 1.9z"/>
+    </svg>
+  </div>
+
+  <div class="spinner" id="spinner"></div>
+
+  <div class="msg">Redirecting to WhatsApp…</div>
+  <div class="sub">Please wait a moment.<br>You'll be connected instantly.</div>
+
+  <!-- Error state (hidden by default) -->
+  <div class="error-box" id="errorBox">
+    <strong>Redirect failed</strong><br>
+    WhatsApp number is not configured yet.<br>
+    <button class="retry-btn" onclick="init()">Try Again</button>
+  </div>
+
+</div>
+
+<script>
+  const BASE = window.location.origin;
+
+  // Fire-and-forget click tracking
+  function trackClick() {
+    try {
+      navigator.sendBeacon
+        ? navigator.sendBeacon(BASE + '/api/analytics/click')
+        : fetch(BASE + '/api/analytics/click', { method: 'POST', keepalive: true }).catch(() => {});
+    } catch {}
+  }
+
+  function showError(msg) {
+    document.getElementById('spinner').style.display = 'none';
+    const box = document.getElementById('errorBox');
+    if (msg) box.querySelector('strong').nextSibling.textContent = '\n' + msg;
+    box.style.display = 'block';
+  }
+
+  async function init() {
+    document.getElementById('spinner').style.display = '';
+    document.getElementById('errorBox').style.display = 'none';
+
+    try {
+      const res  = await fetch(BASE + '/api/settings');
+      if (!res.ok) throw new Error('Could not load settings.');
+      const data = await res.json();
+      const num  = (data.whatsapp_number || '').replace(/\D/g, '');
+
+      if (!num) {
+        showError('WhatsApp number is not configured yet.\nPlease contact the admin.');
+        return;
+      }
+
+      // Track click then redirect
+      trackClick();
+      window.location.href = `https://wa.me/${num}`;
+
+    } catch (e) {
+      showError(e.message || 'Network error. Please try again.');
+    }
+  }
+
+  // Start immediately
+  init();
+</script>
+</body>
+</html>

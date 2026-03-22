@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ডেপ্লয়মেন্ট গাইড — বিনামূল্যে হোস্টিং</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #080c12; --surface: #0e141d; --raised: #141c27;
+      --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+      --accent: #4f8ef7; --green: #25D366; --gold: #f7b94f; --red: #f75f5f;
+      --text: #dce4f0; --muted: rgba(220,228,240,0.5);
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; top: 0; left: 0; right: 0; height: 300px;
+      background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(79,142,247,0.12) 0%, transparent 80%);
+      pointer-events: none;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; padding: 60px 24px 80px; }
+
+    /* Header */
+    .hero {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(79,142,247,0.12);
+      border: 1px solid rgba(79,142,247,0.25);
+      border-radius: 100px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p { color: var(--muted); font-size: 16px; max-width: 520px; margin: 0 auto; }
+
+    /* Links overview */
+    .links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-bottom: 48px; }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .link-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    }
+    .link-card.blue::before  { background: linear-gradient(90deg, var(--accent), transparent); }
+    .link-card.green::before { background: linear-gradient(90deg, var(--green), transparent); }
+    .link-card.gold::before  { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .link-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+    }
+    .link-name { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .link-route { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .link-desc  { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+    /* Section */
+    .section { margin-bottom: 44px; }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px; font-weight: 700;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .card p { color: var(--muted); margin-bottom: 10px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Steps */
+    .steps { list-style: none; }
+
+    .step {
+      display: flex; gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--raised);
+      border: 1px solid var(--border2);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+
+    .step-body { flex: 1; }
+    .step-body strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .step-body p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    /* Code blocks */
+    .code-block {
+      background: var(--raised);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 12px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre;
+      color: #a8c4f0;
+      line-height: 1.7;
+    }
+
+    .code-block .comment { color: rgba(168,196,240,0.4); }
+    .code-block .cmd     { color: #7ee787; }
+    .code-block .str     { color: #f7b94f; }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .tag-free  { background: rgba(37,211,102,0.15); color: var(--green); }
+    .tag-paid  { background: rgba(247,185,79,0.15); color: var(--gold); }
+    .tag-easy  { background: rgba(79,142,247,0.15); color: var(--accent); }
+    .tag-hard  { background: rgba(247,95,95,0.13); color: var(--red); }
+
+    /* Platform comparison */
+    .platform-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+
+    .platform-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .platform-name {
+      font-size: 17px; font-weight: 700; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .platform-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .platform-detail {
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+    }
+
+    .platform-detail li {
+      list-style: none;
+      padding: 3px 0;
+    }
+
+    .platform-detail li::before { content: '→ '; color: var(--accent); }
+
+    /* Warning box */
+    .warning {
+      background: rgba(247,185,79,0.1);
+      border: 1px solid rgba(247,185,79,0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--gold);
+    }
+
+    .info {
+      background: rgba(79,142,247,0.1);
+      border: 1px solid rgba(79,142,247,0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .success {
+      background: rgba(37,211,102,0.1);
+      border: 1px solid rgba(37,211,102,0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--green);
+    }
+
+    /* File tree */
+    .file-tree {
+      background: var(--raised);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 2;
+      color: var(--muted);
+    }
+
+    .file-tree .folder { color: var(--gold); font-weight: 600; }
+    .file-tree .file   { color: var(--text); }
+    .file-tree .note   { color: rgba(168,196,240,0.35); }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 44px 0;
+    }
+
+    /* Final CTA */
+    .final-card {
+      background: linear-gradient(135deg, rgba(79,142,247,0.1), rgba(37,211,102,0.08));
+      border: 1px solid rgba(79,142,247,0.2);
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .final-card h2 { font-size: 24px; font-weight: 700; margin-bottom: 10px; }
+    .final-card p  { color: var(--muted); margin-bottom: 0; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    thead th {
+      padding: 10px 14px; text-align: left;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--muted);
+      background: var(--raised); border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: 11px 14px; border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 99px; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-badge">🇧🇩 বাংলা ডেপ্লয়মেন্ট গাইড</div>
+    <h1>ফেসবুক অ্যাড<br><span>ল্যান্ডিং পেজ হোস্টিং</span></h1>
+    <p>সম্পূর্ণ বিনামূল্যে আপনার প্রজেক্ট ইন্টারনেটে লাইভ করুন — ধাপে ধাপে নির্দেশনা</p>
+  </div>
+
+  <!-- ── 3 Links Overview ──────────────────────────────────────── -->
+  <div class="links-grid" style="margin-bottom:56px">
+    <div class="link-card blue">
+      <div class="link-num">লিংক ১</div>
+      <div class="link-name">🌐 ল্যান্ডিং পেজ</div>
+      <div class="link-route">/</div>
+      <div class="link-desc">ব্যবহারকারীরা ফেসবুক অ্যাড দেখে এখানে আসে</div>
+    </div>
+    <div class="link-card green">
+      <div class="link-num">লিংক ২</div>
+      <div class="link-name">⚙️ অ্যাডমিন প্যানেল</div>
+      <div class="link-route">/admin</div>
+      <div class="link-desc">পাসওয়ার্ড দিয়ে লগইন করে কনটেন্ট পরিচালনা করুন</div>
+    </div>
+    <div class="link-card gold">
+      <div class="link-num">লিংক ৩</div>
+      <div class="link-name">⚡ WA রিডাইরেক্ট</div>
+      <div class="link-route">/go</div>
+      <div class="link-desc">FB অ্যাড CTA বাটন — সরাসরি WhatsApp-এ পাঠায়</div>
+    </div>
+  </div>
+
+  <!-- ── Platform Comparison ───────────────────────────────────── -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">🔍</span>
+      কোন প্ল্যাটফর্ম বেছে নেবেন?
+    </div>
+
+    <div class="warning">
+      ⚠️ <strong>গুরুত্বপূর্ণ:</strong> এই প্রজেক্টটি Node.js ব্যাকএন্ড সার্ভার — তাই শুধুমাত্র <strong>Node.js সাপোর্ট করে</strong> এমন প্ল্যাটফর্মে হোস্ট করতে হবে। Netlify বা GitHub Pages-এ কাজ করবে না।
+    </div>
+
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-name">🚂 Railway <span style="font-size:13px;color:var(--green);font-weight:500">(সেরা পছন্দ)</span></div>
+        <div class="platform-tags">
+          <span class="tag tag-free">বিনামূল্যে</span>
+          <span class="tag tag-easy">সহজ</span>
+        </div>
+        <ul class="platform-detail">
+          <li>মাসে $5 ক্রেডিট বিনামূল্যে</li>
+          <li>GitHub থেকে Auto Deploy</li>
+          <li>কোনো ক্রেডিট কার্ড লাগে না</li>
+          <li>ফাইল আপলোড সাপোর্ট আছে</li>
+          <li>Custom domain ফ্রি</li>
+        </ul>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-name">🎨 Render</div>
+        <div class="platform-tags">
+          <span class="tag tag-free">বিনামূল্যে</span>
+          <span class="tag tag-easy">সহজ</span>
+        </div>
+        <ul class="platform-detail">
+          <li>Free tier পাওয়া যায়</li>
+          <li>GitHub থেকে Deploy</li>
+          <li>15 মিনিট idle হলে ঘুমায়</li>
+          <li>Custom domain ফ্রি</li>
+          <li>SSL সার্টিফিকেট স্বয়ংক্রিয়</li>
+        </ul>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-name">☁️ Cyclic / Glitch</div>
+        <div class="platform-tags">
+          <span class="tag tag-free">বিনামূল্যে</span>
+          <span class="tag tag-easy">সহজ</span>
+        </div>
+        <ul class="platform-detail">
+          <li>Node.js সম্পূর্ণ সাপোর্ট</li>
+          <li>Glitch-এ ব্রাউজারেই কোড করা যায়</li>
+          <li>ছোট প্রজেক্টের জন্য পারফেক্ট</li>
+          <li>সীমিত স্টোরেজ</li>
+        </ul>
+      </div>
+
+      <div class="platform-card">
+        <div class="platform-name">💻 VPS (Contabo)</div>
+        <div class="platform-tags">
+          <span class="tag tag-paid">পেইড</span>
+          <span class="tag tag-hard">অ্যাডভান্সড</span>
+        </div>
+        <ul class="platform-detail">
+          <li>মাসে ~$5-7 USD</li>
+          <li>সম্পূর্ণ নিয়ন্ত্রণ</li>
+          <li>ফাইল আপলোড সীমাহীন</li>
+          <li>Linux জ্ঞান লাগবে</li>
+          <li>PM2 দিয়ে সার্ভার চালান</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       METHOD 1: Railway
+  ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">1</span>
+      Railway-তে Deploy করুন (সবচেয়ে সহজ ও বিনামূল্যে)
+    </div>
+
+    <div class="success">✅ এটি সবচেয়ে ভালো অপশন — কোনো ক্রেডিট কার্ড ছাড়াই মাসে $5 ফ্রি ক্রেডিট পাবেন।</div>
+
+    <div class="card">
+      <div class="card-title">🐙 ধাপ ১ — GitHub অ্যাকাউন্ট তৈরি করুন</div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">১</span>
+          <div class="step-body">
+            <strong>github.com-এ যান এবং Sign Up করুন</strong>
+            <p>আপনার ইমেইল দিয়ে ফ্রি অ্যাকাউন্ট খুলুন। যদি আগে থেকেই থাকে, লগইন করুন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">২</span>
+          <div class="step-body">
+            <strong>নতুন Repository তৈরি করুন</strong>
+            <p>"New repository" ক্লিক করুন → নাম দিন: <code style="font-family:var(--mono);color:var(--accent)">landing-page</code> → Public বা Private → "Create repository" ক্লিক করুন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৩</span>
+          <div class="step-body">
+            <strong>প্রজেক্ট ফাইলগুলো আপলোড করুন</strong>
+            <p>ZIP ফাইল খুলুন → সব ফাইল GitHub-এ "Add file → Upload files"-এ আপলোড করুন।</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🚂 ধাপ ২ — Railway সেটআপ</div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">১</span>
+          <div class="step-body">
+            <strong>railway.app-এ যান</strong>
+            <p>"Start a New Project" ক্লিক করুন → "Deploy from GitHub repo" বেছে নিন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">২</span>
+          <div class="step-body">
+            <strong>GitHub অ্যাকাউন্ট Connect করুন</strong>
+            <p>GitHub দিয়ে লগইন করুন এবং আপনার <code style="font-family:var(--mono);color:var(--accent)">landing-page</code> repo বেছে নিন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৩</span>
+          <div class="step-body">
+            <strong>Environment Variable সেট করুন</strong>
+            <p>Settings → Variables-এ যান → নিচের ভেরিয়েবলটি যোগ করুন:</p>
+            <div class="code-block"><span class="str">PORT</span> = <span class="str">3000</span></div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৪</span>
+          <div class="step-body">
+            <strong>Deploy হওয়ার জন্য অপেক্ষা করুন</strong>
+            <p>২-৩ মিনিট অপেক্ষা করুন। সবুজ "Active" দেখালে সফল হয়েছে।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৫</span>
+          <div class="step-body">
+            <strong>আপনার URL কপি করুন</strong>
+            <p>Settings → Domains-এ একটি URL পাবেন যেমন: <code style="font-family:var(--mono);color:var(--green)">landing-page-xxx.railway.app</code></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="info">
+      💡 <strong>Custom Domain:</strong> নিজের ডোমেইন (যেমন yoursite.com) থাকলে Railway Settings → Domains → "Custom Domain"-এ যোগ করুন। বিনামূল্যে SSL পাবেন।
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       METHOD 2: Render
+  ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">2</span>
+      Render-এ Deploy করুন (বিকল্প পদ্ধতি)
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎨 Render সেটআপ — ধাপে ধাপে</div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">১</span>
+          <div class="step-body">
+            <strong>render.com-এ অ্যাকাউন্ট তৈরি করুন</strong>
+            <p>GitHub দিয়ে লগইন করুন (সহজ হবে)।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">২</span>
+          <div class="step-body">
+            <strong>"New Web Service" বেছে নিন</strong>
+            <p>আপনার GitHub repo কানেক্ট করুন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৩</span>
+          <div class="step-body">
+            <strong>সেটিংস পূরণ করুন</strong>
+            <div class="code-block"><span class="comment"># Build Command</span>
+<span class="cmd">npm install</span>
+
+<span class="comment"># Start Command</span>
+<span class="cmd">node server.js</span>
+
+<span class="comment"># Environment</span>
+<span class="str">Node</span>
+
+<span class="comment"># Plan</span>
+<span class="str">Free</span></div>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৪</span>
+          <div class="step-body">
+            <strong>"Create Web Service" ক্লিক করুন</strong>
+            <p>৩-৫ মিনিট অপেক্ষা করুন। Deploy হলে একটি .onrender.com URL পাবেন।</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="warning">
+      ⚠️ <strong>Render Free Tier সীমাবদ্ধতা:</strong> সার্ভার ১৫ মিনিট ব্যবহার না হলে ঘুমিয়ে যায়। প্রথম ভিজিটে ৩০ সেকেন্ড দেরি হতে পারে। ফেসবুক অ্যাডের জন্য Railway বা paid plan ভালো।
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       METHOD 3: VPS
+  ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">3</span>
+      VPS সার্ভারে Deploy (সবচেয়ে শক্তিশালী)
+    </div>
+
+    <div class="card">
+      <div class="card-title">💻 VPS সেটআপ — Ubuntu Server</div>
+      <p style="color:var(--muted);margin-bottom:16px">Contabo, DigitalOcean, বা Linode থেকে $5/মাসের VPS কিনুন। SSH দিয়ে কানেক্ট করার পর নিচের কমান্ডগুলো চালান:</p>
+
+      <div class="code-block"><span class="comment"># ১. Node.js ইনস্টল করুন</span>
+<span class="cmd">curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -</span>
+<span class="cmd">sudo apt-get install -y nodejs</span>
+
+<span class="comment"># ২. PM2 ইনস্টল করুন (সার্ভার সবসময় চালু রাখবে)</span>
+<span class="cmd">sudo npm install -g pm2</span>
+
+<span class="comment"># ৩. প্রজেক্ট ফাইল আপলোড করুন (SFTP দিয়ে)</span>
+<span class="comment"># FileZilla বা WinSCP ব্যবহার করুন</span>
+
+<span class="comment"># ৪. সার্ভার ফোল্ডারে যান</span>
+<span class="cmd">cd /var/www/landing-page</span>
+
+<span class="comment"># ৫. Dependencies ইনস্টল করুন</span>
+<span class="cmd">npm install</span>
+
+<span class="comment"># ৬. PM2 দিয়ে সার্ভার চালু করুন</span>
+<span class="cmd">pm2 start server.js --name "landing-page"</span>
+<span class="cmd">pm2 startup</span>
+<span class="cmd">pm2 save</span>
+
+<span class="comment"># ৭. Nginx ইনস্টল করুন (optional - port 80 এর জন্য)</span>
+<span class="cmd">sudo apt install nginx -y</span></div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       File Structure
+  ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">📁</span>
+      প্রজেক্ট ফাইল স্ট্রাকচার
+    </div>
+
+    <div class="file-tree">
+<span class="folder">landing-page/</span>
+├── <span class="file">server.js</span>          <span class="note">← মূল সার্ভার ফাইল</span>
+├── <span class="file">package.json</span>       <span class="note">← dependencies তালিকা</span>
+├── <span class="file">README.md</span>
+├── <span class="file">.gitignore</span>
+├── <span class="folder">public/</span>            <span class="note">← সব HTML ফাইল</span>
+│   ├── <span class="file">index.html</span>     <span class="note">← ল্যান্ডিং পেজ (লিংক ১)</span>
+│   ├── <span class="file">admin.html</span>     <span class="note">← অ্যাডমিন প্যানেল (লিংক ২)</span>
+│   └── <span class="file">redirect.html</span>  <span class="note">← WA রিডাইরেক্ট (লিংক ৩)</span>
+├── <span class="folder">data/</span>              <span class="note">← JSON ডেটা ফাইল</span>
+│   ├── <span class="file">content.json</span>   <span class="note">← বর্তমান মিডিয়া তথ্য</span>
+│   ├── <span class="file">settings.json</span>  <span class="note">← WhatsApp নম্বর</span>
+│   └── <span class="file">analytics.json</span> <span class="note">← ভিজিট ও ক্লিক লগ</span>
+└── <span class="folder">uploads/</span>           <span class="note">← আপলোড করা ছবি/ভিডিও</span>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       Facebook Ads Setup
+  ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">📘</span>
+      Facebook Ads-এ কীভাবে ব্যবহার করবেন
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎯 অ্যাড ক্যাম্পেইন সেটআপ</div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">১</span>
+          <div class="step-body">
+            <strong>অ্যাডমিন প্যানেলে লগইন করুন</strong>
+            <p>yoursite.com/admin → ইমেইল: admin@rafsan.com / পাসওয়ার্ড: Rafsan1234</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">২</span>
+          <div class="step-body">
+            <strong>WhatsApp নম্বর সেট করুন</strong>
+            <p>"📱 WhatsApp Number" ট্যাবে আপনার পূর্ণ নম্বর দিন (যেমন: 8801712345678) এবং Save করুন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৩</span>
+          <div class="step-body">
+            <strong>মিডিয়া আপলোড করুন</strong>
+            <p>"📤 Upload Content" ট্যাবে আপনার 1080×1920px (9:16) ছবি বা ভিডিও আপলোড করুন।</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step-num">৪</span>
+          <div class="step-body">
+            <strong>Facebook Ads Manager-এ অ্যাড তৈরি করুন</strong>
+            <p>Destination URL হিসেবে <strong>yoursite.com/go</strong> ব্যবহার করুন — এটি সরাসরি WhatsApp-এ নিয়ে যাবে এবং ক্লিক ট্র্যাক করবে।</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-title">📋 ৩টি লিংকের সারসংক্ষেপ</div>
+      <table>
+        <thead>
+          <tr>
+            <th>লিংক</th>
+            <th>URL</th>
+            <th>ব্যবহার</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>লিংক ১ — ল্যান্ডিং পেজ</td>
+            <td class="mono">yoursite.com/</td>
+            <td>ফেসবুক অ্যাডে দেখানো পেজ</td>
+          </tr>
+          <tr>
+            <td>লিংক ২ — অ্যাডমিন</td>
+            <td class="mono">yoursite.com/admin</td>
+            <td>কনটেন্ট ও সেটিংস পরিচালনা</td>
+          </tr>
+          <tr>
+            <td>লিংক ৩ — WA রিডাইরেক্ট</td>
+            <td class="mono">yoursite.com/go</td>
+            <td>FB অ্যাড CTA → WhatsApp</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ══════════════════════════════════════════════════════════
+       Local Test
+  ══════════════════════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">
+      <span class="num">💻</span>
+      লোকালে টেস্ট করার পদ্ধতি
+    </div>
+
+    <div class="card">
+      <div class="card-title">আপনার কম্পিউটারে চালানো</div>
+      <p>প্রথমে <strong>Node.js</strong> ইনস্টল করুন: <code style="font-family:var(--mono);color:var(--accent)">nodejs.org</code> থেকে ডাউনলোড করুন।</p>
+      <div class="code-block"><span class="comment"># ১. ZIP ফাইল আনজিপ করুন</span>
+<span class="comment">#    landing-backend.zip → extract করুন</span>
+
+<span class="comment"># ২. Terminal/CMD-তে ফোল্ডারে যান</span>
+<span class="cmd">cd project</span>
+
+<span class="comment"># ৩. index.html ফাইলটি public/ ফোল্ডারে রাখুন</span>
+<span class="comment">#    (ল্যান্ডিং পেজ = public/index.html)</span>
+
+<span class="comment"># ৪. Dependencies ইনস্টল করুন</span>
+<span class="cmd">npm install</span>
+
+<span class="comment"># ৫. সার্ভার চালু করুন</span>
+<span class="cmd">npm start</span>
+
+<span class="comment"># ৬. ব্রাউজারে খুলুন</span>
+<span class="comment">#    http://localhost:3000/       ← ল্যান্ডিং পেজ</span>
+<span class="comment">#    http://localhost:3000/admin  ← অ্যাডমিন</span>
+<span class="comment">#    http://localhost:3000/go     ← WA রিডাইরেক্ট</span></div>
+    </div>
+  </div>
+
+  <!-- ── Final Card ─────────────────────────────────────────── -->
+  <div class="final-card">
+    <h2>🎉 সব প্রস্তুত!</h2>
+    <p>
+      আপনার প্রজেক্ট সম্পূর্ণ। Railway-তে Deploy করুন, WhatsApp নম্বর সেট করুন,<br>
+      মিডিয়া আপলোড করুন — তারপর Facebook Ads-এ <strong>/go</strong> লিংক ব্যবহার করুন।<br><br>
+      অ্যাডমিন প্যানেল থেকে সব ভিজিট ও ক্লিক রিয়েল-টাইমে দেখতে পাবেন।
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
